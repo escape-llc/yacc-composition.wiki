@@ -5,15 +5,17 @@ The `DataSource` plays a central role again, but instead of referencing an `IEnu
 The Dependency Property machinery detects the value change and submits a unit-of-work to the `Chart` via `DispatcherQueue` which provides atomic state changes represented by each operation.
 
 ## `DataSource` Operations
-These are instructions for adding and removing data from the chart.
+These are instructions for adding and removing data from the chart.  It also provides a context for coordinating the movement of all affected items simultaneously.
 
 ### Item States
 Before we enumerate the operations, let us go over how items are maintained for processing.
 
 Each series maintains an internal list of "items" corresponding to your data objects and any `CompositionObject`.  Each item has a state associated with it, according to its purpose:
-* Enter - item was previously not visible or appearing for the first time
-* Live - item was present in the previous render cycle
-* Exit - item was present and is no longer visible or leaving this render cycle
+* Enter - appearing for the first time
+  * element visibility is additionally determined by `ElementSelector`
+* Live - present in the previous render cycle
+  * element visibility is additionally determined by `ElementSelector`
+* Exit - appeared for the last time
 
 Each `DataSource` operation implies a specific sequence of updates, based on the states of existing items plus any modifications given in the operation itself, e.g. new (entering) items.
 
@@ -39,10 +41,10 @@ Series *must* establish a Clipping Rectangle if they wish to prevent elements fr
 
 ### Operations
 For consistency, operations *should* apply states in the same order:
-* Exiting - *must* remove from visual tree.  *May* trigger an animation beforehand.
+* Exit - *must* remove from visual tree.  *May* trigger an animation beforehand.
 * Live - *may* update `Offset` etc. according to current position.  *May* establish an animation.
    * *May* transition items to Entering or Exiting depending on `ElementSelector`
-* Entering - *must* add to visual tree.  *May* establish an animation.
+* Enter - *must* add to visual tree.  *May* establish an animation.
 
 The default logic for processing operations follows this policy and handles all updates in a single pass.
 
@@ -53,8 +55,8 @@ Most operations reference one "end" of the element sequence:
 The end selected determines the direction items translate, enter, and exit.
 
 The list of `DataSource` operations follows:
-* Clear - all Live items are exited.  chart is left empty.
-* Reset - all Live items are exited.  all new items are entered.
-* Add - all new items are entered at the head or tail, as indicated.
-* Delete - `count` items are exited from the head or tail, as indicated.
-* Sliding Window - equal number of items are exited and entered at opposite ends, as indicated.
+* Clear - Live items exit and chart is left empty.
+* Reset - Live items exit and new items enter.
+* Add - New items enter at the head or tail, as indicated.
+* Delete - `count` items exit from the head or tail, as indicated.
+* Sliding Window - Equal item count exit and enter at opposite ends, as indicated.
