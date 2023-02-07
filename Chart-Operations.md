@@ -15,7 +15,7 @@ Each series maintains an internal list of "items" corresponding to your data obj
 * Live - item was present in the previous render cycle
 * Exit - item was present and is no longer visible or leaving this render cycle
 
-Each `DataSource` operation performs specific sequence of operations based on the states of existing items, plus any modifications implied by the operation itself.
+Each `DataSource` operation implies a specific sequence of updates, based on the states of existing items plus any modifications given in the operation itself, e.g. new (entering) items.
 
 ### Item Selectors
 The `ElementSelector` (optional) is evaluated on all entering and live items, to determine whether to render geometry or a "hole".  This can cause additional enters and exits on existing items if they change from "selected" to "unselected".
@@ -33,15 +33,28 @@ To simplify integration of Composition Animations, you may supply (optional) an 
 
 > Currently we only support `Offset` etc. because `Opacity` is a property of `Visual` and not `CompositionShape`.
 
+The Default Animation Factory's enter and exit transitions use a "Spawn Point" which is the target of an `Offset` animation.  The Spawn Point is chosen such that the element transitions to the nearest edge and out-of-view, e.g. a location outside of the axis extents.  Spawn Points are in Model Space.
+
+Series *must* establish a Clipping Rectangle if they wish to prevent elements from obscuring axes on the way in or out.
+
 ### Operations
 For consistency, operations *should* apply states in the same order:
-* Exiting - *must* remove from visual tree
-* Live - *may* update `Offset` etc. according to current position
+* Exiting - *must* remove from visual tree.  *May* trigger an animation beforehand.
+* Live - *may* update `Offset` etc. according to current position.  *May* establish an animation.
    * *May* transition items to Entering or Exiting depending on `ElementSelector`
-* Entering - *must* add to visual tree
+* Entering - *must* add to visual tree.  *May* establish an animation.
 
-* Clear - all items are exited.  chart is left empty.
-* Reset - all Live items are exited.  all incoming items are entered.
-* Add - all incoming items are entered at the head or tail, as indicated.
-* Delete - items are exited from the head or tail, as indicated.
+The default logic for processing operations follows this policy and handles all updates in a single pass.
+
+Most operations reference one "end" of the element sequence:
+* Head - access the lowest-indexed end of the sequence, usually the "left" side.
+* Tail - access the highest-indexed end of the sequence, usually the "right" side.
+
+The end selected determines the direction items translate, enter, and exit.
+
+The list of `DataSource` operations follows:
+* Clear - all Live items are exited.  chart is left empty.
+* Reset - all Live items are exited.  all new items are entered.
+* Add - all new items are entered at the head or tail, as indicated.
+* Delete - `count` items are exited from the head or tail, as indicated.
 * Sliding Window - equal number of items are exited and entered at opposite ends, as indicated.
