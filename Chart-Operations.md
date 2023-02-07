@@ -2,6 +2,8 @@ Rather than playing "20 Questions" with your `ObservableCollection` event stream
 
 The `DataSource` plays a central role again, but instead of referencing an `IEnumerable` it has a Dependency Property named `CommandPort` that you set to the value of a Data Source Operation.
 
+The Dependency Property machinery detects the value change and submits a unit-of-work to the `Chart` via `DispatcherQueue` which provides atomic state changes represented by each operation.
+
 ## `DataSource` Operations
 These are instructions for adding and removing data from the chart.
 
