@@ -4,7 +4,7 @@ The render pipeline is triggered via `DispatcherQueue.TryEnqueue` and uses the u
 
 Each phase broadcasts a message on the Event Bus, and interested components respond as necessary.  Because we use events, there is no longer requirements for implementing specific interfaces; instead handlers for the `Phase_` events are registered.
 
-The chart automatically registers all handlers of every component.
+The `Chart` automatically registers/unregisters all handlers of every component on enter/exit (component).
 
 ## Phase I - Initialize Axes
 Axes to reset their limits to `NaN`.
