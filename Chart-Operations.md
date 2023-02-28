@@ -14,7 +14,9 @@ Each series maintains an internal list of "items" corresponding to your data obj
 * Enter - appearing for the first time
   * element visibility is additionally determined by `ElementSelector`
 * Live - present in the previous render cycle
+  * element _may_ currently be `null` and not rendered
   * element visibility is additionally determined by `ElementSelector`
+  * visibility change causes Enter/Exit sequence for this position
 * Exit - appeared for the last time
 
 Each `DataSource` operation implies a specific sequence of updates, based on the states of existing items plus any modifications given in the operation itself, e.g. new (entering) items.
