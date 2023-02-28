@@ -19,7 +19,7 @@ Notify components of final layout areas.
 The chart operation(s) from the `CommandPort` is/are broadcast, and listening components perform the corresponding operation(s).
 
 * Data Source commands via `CommandPort`
-* Internally-generated component commands via `Binding` or `x:Bind' and `DependencyProperty` callbacks
+* Internally-generated component commands via `Binding` or `x:Bind` and `DependencyProperty` callbacks
 
 ## Phase IVa - Component Extents
 After data modifications are complete, the `Phase_ComponentExtents` message is broadcast.  Components register extents on each axis used via the received `Phase_` message.  The `Chart` collects these for next phase.
