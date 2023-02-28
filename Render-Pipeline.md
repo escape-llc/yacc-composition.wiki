@@ -10,31 +10,31 @@ The `Chart` automatically registers/unregisters all handlers of every component 
 Axes to reset their limits to `NaN`.
 
 ## Phase IIa - Layout
-Components claim space if necessary.  Components using the Series Area do not claim space; they use the remaining area.
+Components claim space (in DC) if necessary.  Components using the Series Area do not claim space; they use the remaining area.
 
 ## Phase IIb - Layout Complete
 Notify components of final layout areas.
 
 ## Phase III - Chart Operations
-The chart operation(s) from the `CommandPort` is broadcast, and components perform the corresponding operation.
+The chart operation(s) from the `CommandPort` is/are broadcast, and listening components perform the corresponding operation(s).
 
-* Data Source commands
-* Internally-generated component commands
+* Data Source commands via `CommandPort`
+* Internally-generated component commands via `Binding` or `x:Bind' and `DependencyProperty` callbacks
 
 ## Phase IVa - Component Extents
-After data modifications are complete, components broadcast their extents on the Event Bus.
-
-Axes **must** listen for these messages (and cache them), so they can accurately compute their extents for the next phase.
+After data modifications are complete, the `Phase_ComponentExtents` message is broadcast.  Components register extents on each axis used via the received `Phase_` message.  The `Chart` collects these for next phase.
 
 ## Phase IVb - Axis Extents
-After components extents are advertised, the axes broadcast their extents on the Event Bus.
-
-Components **must** listen for these messages and cache them, so they can accurately compute their Model transforms.  Most components will update their Model transform upon receipt of these messages.
+The collected component extents are packaged in a `Phase_AxisExtents` message and broadcast for listeners, e.g. axes.  Listeners _should_ use the listed component extents to select the ones relevant to them, compute extents, and register via received `Phase_` message.  The `Chart` collects these also for next phase.
 
 ## Phase V - Model Complete
-After axes are updated, the values necessary for the Model transform are stable.
+The collected component and axis extents are packaged in a `Phase_ModelComplete` message and broadcast for listeners.  Listeners _may_ use the listed component and axis extents relevant to them, to compute Model transforms, etc.
 
-This is for components that must defer generating or placing geometry until the Model transform is stable.
+Most components will update their Model transform in this phase.
+
+This is for components deferring generating or placing geometry until the Model transform is stable.
 
 ## Phase VI - Transforms
 Finally the Projection transform(s) are applied as necessary, based on allocated layout.
+
+Components using `TextBlock` or other XAML elements _may_ require doing all the layout in this phase, because the XAML DC coordinate system requires M and P both stable.
