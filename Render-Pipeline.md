@@ -4,7 +4,15 @@ The render pipeline is triggered via `DispatcherQueue.TryEnqueue` and uses the u
 
 Each phase broadcasts a message on the Event Bus, and interested components respond as necessary.  Because we use events, there is no longer requirements for implementing specific interfaces; instead handlers for the `Phase_` events are registered.
 
-The `Chart` automatically registers/unregisters all handlers of every component on enter/exit (component).
+The `Chart` automatically registers/unregisters all handlers of every component on enter/exit (component).  For components that must originate messages there is an interface available.
+
+### Selecting Events
+Since the Event Bus is not filtered, it is important that each `ChartComponent` only act on messages relevant to itself, e.g. that matches its `Name` or other namelike properties, e.g. `ValueAxisName` or `DataSourceName`.
+
+For example,
+* an axis `ChartComponent` must only act on messages with `AxisName` equal to its own `Name`.
+* a series `ChartComponent` must only act on messages with `DataSourceName` equal to its `DataSourceName`.
+* a series `ChartComponent` must only act on messages with `AxisName` equal to its `CategoryAxisName` and `ValueAxisName`.
 
 ## Phase I - Initialize Axes
 Axes to reset their limits to `NaN`.
