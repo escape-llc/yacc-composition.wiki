@@ -26,7 +26,7 @@ Each `DataSource` operation implies a specific sequence of updates, based on the
 The `ElementSelector` (optional) is evaluated on all entering and live items, to determine whether to render geometry or a "hole".  This can cause additional enters and exits on existing items if they change from "selected" to "unselected".
 
 ### Element Factory
-To get around the lack of XAML `Style` support in Composition Layer, you must supply an Element Factory to produce appropriate `CompositionObject`(s) to represent the series' visuals.
+To get around the lack of XAML `Style` support in Composition Layer, you must supply an Element Factory to produce appropriate `CompositionObject`(s) to represent the series' visuals.  Each series type requires a matching factory.
 
 ### Animation Factory
 To simplify integration of Composition Animations, you may supply (optional) an Animation Factory; this is responsible for managing and starting the different animations for:
