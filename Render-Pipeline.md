@@ -16,7 +16,7 @@ Components claim space (in DC) if necessary.  Components using the Series Area d
 Notify components of final layout areas.
 
 ## Phase III - Chart Operations
-The chart operation(s) from the `CommandPort` is/are broadcast, and listening components perform the corresponding operation(s).
+The chart operation(s) are broadcast, and listening components perform the corresponding operation(s).
 
 * Data Source commands via `CommandPort`
 * Internally-generated component commands via `Binding` or `x:Bind` and `DependencyProperty` callbacks
