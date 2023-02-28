@@ -20,7 +20,7 @@ Each series maintains an internal list of "items" corresponding to your data obj
   * Enter/Exit _may_ be different transitions from "main" Enter/Exit
 * Exit - appeared for the last time
 
-Each `DataSource` operation implies a specific sequence of updates, based on the states of existing items plus any modifications given in the operation itself, e.g. new (entering) items.
+Each `DataSource` operation implies a specific sequence of updates, based on the states of existing items plus any modifications given in the operation itself, e.g. deleted (exiting) and new (entering) items.
 
 ### Item Selectors
 The `ElementSelector` (optional) is evaluated on all entering and live items, to determine whether to render geometry or a "hole".  This can cause additional enters and exits on existing items if they change from "selected" to "unselected".
