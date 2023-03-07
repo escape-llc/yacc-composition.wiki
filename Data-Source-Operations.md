@@ -4,7 +4,6 @@ The `DataSource` plays a central role again, but instead of referencing an `IEnu
 
 The Dependency Property machinery detects the value change and submits a unit-of-work to the `Chart` via `DispatcherQueue` which provides atomic state changes represented by each operation.
 
-## `DataSource` Operations
 These are instructions for adding and removing data from the chart.  It also provides a context for coordinating the movement of all affected items simultaneously.
 
 ### Item States
