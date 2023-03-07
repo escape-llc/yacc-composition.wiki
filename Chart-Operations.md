@@ -28,8 +28,8 @@ The `ElementSelector` (optional) is evaluated on all entering and live items, to
 ### Element Factory
 To get around the lack of XAML `Style` support in Composition Layer, you must supply an Element Factory to produce appropriate `CompositionObject`(s) to represent the series' visuals.  Each series type requires a matching factory.
 
-### Animation Factory
-To simplify integration of Composition Animations, you may supply (optional) an Animation Factory; this is responsible for managing and starting the different animations for:
+### Animation Controller
+To simplify integration of Composition Animations, you may supply (optional) an Animation Factory; this creates an `IAnimationController` responsible for managing and starting the different animations for:
 
 * Enter - component is appearing
 * Exit - component is disappearing
@@ -38,7 +38,7 @@ To simplify integration of Composition Animations, you may supply (optional) an 
 
 > Currently we only support `Offset` etc. because `Opacity` is a property of `Visual` and not `CompositionShape`.
 
-The Default Animation Factory's enter and exit transitions use a "Spawn Point" which is the target of an `Offset` animation.  The Spawn Point is chosen such that the element transitions to the nearest edge and out-of-view, e.g. a location outside of the axis extents.  Spawn Points are in Model Space.
+The Default Animation Controller's enter and exit transitions use a "Spawn Point" which is the target of an `Offset` animation.  The Spawn Point is chosen such that the element transitions to the nearest edge and out-of-view, e.g. a location outside of the axis extents.  Spawn Points are in Model Space.
 
 Series *must* establish a Clipping Rectangle if they wish to prevent elements from obscuring axes on the way in or out.
 
@@ -63,3 +63,6 @@ The list of `DataSource` operations follows:
 * Add - New items enter at the head or tail, as indicated.
 * Delete - `count` items exit from the head or tail, as indicated.
 * Sliding Window - Equal item count exit and enter at opposite ends, as indicated.
+
+### Item Sink
+To keep you from doing "double-bookkeeping" maintaining your own copy of the chart's items, the `DataSource.ItemSink` dependency property allows you to attach a collection to receive the item updates as they are applied in the render pipeline.  This way you have a copy of the items in the same order as they present in the chart.
