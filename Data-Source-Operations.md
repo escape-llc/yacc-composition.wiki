@@ -9,7 +9,7 @@ These are instructions for adding and removing data from the chart.  It also pro
 ### Item States
 Before we enumerate the operations, let us go over how items are maintained for processing.
 
-Each series maintains an internal list of "items" corresponding to your data objects and any `CompositionObject`.  Each item has a state associated with it, according to its purpose:
+Each series maintains an internal list of "items" corresponding to your data objects and any `CompositionObject`.  For a given operation, each item has a state associated with it, according to its purpose:
 * Enter - appearing for the first time
   * element visibility is additionally determined by `ElementSelector`
 * Live - present in the previous render cycle
