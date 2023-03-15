@@ -65,3 +65,6 @@ The list of `DataSource` operations follows:
 
 ### Item Sink
 To keep you from doing "double-bookkeeping" maintaining your own copy of the chart's items, the `DataSource.ItemSink` dependency property allows you to attach a collection to receive the item updates as they are applied in the render pipeline.  This way you have a copy of the items in the same order as they present in the chart.
+
+### Operation Complete
+Rather than try to decipher `ObservableCollection` events or other indirect means, the `DataSource.OperationComplete` event gives you the "signal" (on the UI thread) that your operation has completed, and the chart state is now "stable" including the `ItemSink` contents.  This is a good time to perform additional work based on the current chart contents, e.g., updating VM properties tied to `ValueRule` or `ValueBand` that is not series data.
