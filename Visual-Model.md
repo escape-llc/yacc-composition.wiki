@@ -9,14 +9,15 @@ Fortunately there's more than one way to get the Linear Algebra to come out, and
 
 Here are the key features:
 
+* Use `Identity` matrix for all `Visual` elements, including the `ContainerVisual`.
 * Global `CompositionPropertySet` for transforms etc.
-  * `ModelX` are the model X components `Vector3` taken from the `Matrix3x2` we already maintain.
-  * `ModelY` are the model Y components.
-  * `ProjX` and `ProjY` are the projection matrix counterparts.
-  * `MarkerWidth` is taken from the series property (in category axis units).
-  * `AspectRatio` is taken from the image's actual dimensions when loaded.
+  * `ModelX` (`Vector3`) the model X components taken from the `Matrix3x2` we already maintain.
+  * `ModelY` the model Y components.
+  * `ProjX` and `ProjY` the projection matrix counterparts.
+  * `MarkerWidth` (`Scalar`) from the series property (in category axis units).
+  * `AspectRatio` (`Scalar`) from the image's actual dimensions when loaded.
 * Animations to drive the model and projection components.
-  * 4 separate `Vector3KeyframeAnimation` for each matrix "column".
+  * Separate `Vector3KeyframeAnimation` for each matrix "column" (4).
 * Per-item `CompositionPropertySet` for local values.
   * `Position` is the current position in model coordinates.
   * Everything else comes from the "global" property set.
