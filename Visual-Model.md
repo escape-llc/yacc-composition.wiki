@@ -1,6 +1,6 @@
-While trying to implement the `ImageMarkerSeries` we ran into some problems when trying to put an `ImageSurfaceBrush` peg into a `CompositionSpriteShape` hole, and got `InvalidOperationException`.  For some unknown reason, that composition object does not accept that type of brush, only "color" brushes like solid and gradient.
+While trying to implement the `ImageMarkerSeries` we ran into some problems when trying to put an `LoadedImageSurface` peg into a `CompositionSpriteShape` hole, and got `InvalidOperationException`.  For some unknown reason, that composition object does not accept that type of brush, only "color" brushes like solid and gradient.
 
-This was unfortunate; the only other candidate is to "move up" the hierarchy and use `Visual` subclasses instead.  Our friend `SpriteVisual` can accept the `ImageSurfaceBrush` but it has a different API than its composition counterpart.
+This was unfortunate; the only other candidate is to "move up" the hierarchy and use `Visual` subclasses instead.  Our friend `SpriteVisual` can accept the `LoadedImageSurface` but it has a different API than its composition counterpart.
 
 At first we tried the `TransformMatrix` manipulations in place for `CompositionSpriteShape` but this just did not work out.  So we needed a fresh start.
 
