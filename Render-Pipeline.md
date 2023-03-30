@@ -2,7 +2,7 @@ The render pipeline has been revamped using the Event Bus, instead of maintainin
 
 The render pipeline is triggered via `DispatcherQueue.TryEnqueue` and uses the unit-of-work pattern.  This allows each data update to proceed through the pipeline with the chart in a consistent state, and without conflict from other updates.
 
-Each phase broadcasts a message on the Event Bus, and interested components respond as necessary.  Because we use events, there is no longer requirements for implementing specific interfaces; instead handlers for the `Phase_` events are registered.
+Each phase broadcasts a message on the Event Bus, and interested components respond as necessary.  Because we use events, there are no longer requirements for implementing specific interfaces; instead handlers for the `Phase_` events are registered.
 
 The `Chart` automatically registers/unregisters all handlers of every component on enter/exit (component).  For components that must originate messages there is an interface available.
 
@@ -15,7 +15,7 @@ For example,
 * a series `ChartComponent` must only act on messages with `AxisName` equal to its `CategoryAxisName` and `ValueAxisName`.
 
 ## Phase I - Initialize Axes
-Axes to reset their limits to `NaN`.
+Axes to reset their limits to `NaN` or fixed values as configured.
 
 ## Phase IIa - Layout
 Components claim space (in DC) if necessary.  Components using the Series Area do not claim space; they use the remaining area.
